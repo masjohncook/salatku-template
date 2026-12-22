@@ -1,5 +1,14 @@
 package com.example.shalatku
 
+/**
+ * @author      masjohncook
+ * @version     1.0.0
+ * @copyright   (C) Copyright 2026
+ * @license     None
+ * @maintainer  masjohncook
+ * @status      Development
+ */
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,13 +30,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shalatku.ui.theme.ShalatkuTheme
 
+/** A single cell in the weekly log grid: one prayer slot, done or missed. */
 data class LogCell(val id: Int, val done: Boolean)
 
-// 7 days x 5 prayers = 35 cells, read left to right then top to bottom
+/** Sample data: 7 days x 5 prayers = 35 cells, read left to right then top to bottom. */
 val sampleLog: List<LogCell> = List(35) { index ->
     LogCell(id = index, done = index % 4 != 0)
 }
 
+/**
+ * Shows a 7x5 grid summarizing which prayers were done over the past week.
+ *
+ * @param cells the 35 log cells to render, one per day/prayer slot.
+ */
 @Composable
 fun LogScreen(cells: List<LogCell>, modifier: Modifier = Modifier) {
     Column(modifier.padding(16.dp)) {
@@ -44,7 +59,8 @@ fun LogScreen(cells: List<LogCell>, modifier: Modifier = Modifier) {
                 Surface(
                     shape = MaterialTheme.shapes.small,
                     color = MaterialTheme.colorScheme.surfaceVariant,
-                    // M11: the symbol alone means nothing to a screen reader.
+                    // The symbol alone means nothing to a screen reader, so a content
+                    // description spells out "Done" or "Missed" for TalkBack.
                     modifier = Modifier
                         .aspectRatio(1f)
                         .semantics { contentDescription = if (cell.done) "Done" else "Missed" }
@@ -58,6 +74,7 @@ fun LogScreen(cells: List<LogCell>, modifier: Modifier = Modifier) {
     }
 }
 
+/** Preview of [LogScreen] with the sample weekly log data. */
 @Preview(showBackground = true)
 @Composable
 fun LogScreenPreview() {
