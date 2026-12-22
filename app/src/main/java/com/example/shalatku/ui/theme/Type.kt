@@ -5,7 +5,17 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/**
+ * @author      masjohncook
+ * @version     1.0.0
+ * @copyright   (C) Copyright 2026
+ * @license     None
+ * @maintainer  masjohncook
+ * @status      Development
+ */
+
 // Only what the app uses is overridden.
+/** App-wide text styles. Only the styles actually used by the app override Material defaults. */
 val Typography = Typography(
     headlineMedium = TextStyle(
         fontWeight = FontWeight.Bold,
