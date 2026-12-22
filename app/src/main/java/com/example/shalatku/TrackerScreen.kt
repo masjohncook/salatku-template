@@ -1,5 +1,15 @@
 package com.example.shalatku
 
+/**
+ * @author      masjohncook
+ * @version     1.0.0
+ * @copyright   (C) Copyright 2026
+ * @license     None
+ * @maintainer  masjohncook
+ * @status      Development
+ */
+
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,6 +30,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shalatku.ui.theme.ShalatkuTheme
 
+/**
+ * Stateless screen that lists today's prayers with checkboxes and shows how many
+ * are done. Reports taps up via callbacks; the ViewModel owns the actual done-state
+ * and clearing logic.
+ *
+ * @param prayers the prayers to display.
+ * @param donePrayers names of prayers already marked done.
+ * @param doneCount number of prayers done today, shown in the summary text.
+ * @param onToggle invoked with a prayer name when its checkbox is tapped.
+ * @param onClear invoked when the "Clear all" button is tapped.
+ * @param onPrayerClick invoked with a prayer name when its row is tapped, to open detail.
+ */
 @Composable
 fun TrackerScreen(
     prayers: List<Prayer>,
@@ -27,6 +49,7 @@ fun TrackerScreen(
     doneCount: Int,
     onToggle: (String) -> Unit,
     onClear: () -> Unit,
+    onPrayerClick: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier, contentPadding = PaddingValues(16.dp)) {
@@ -36,16 +59,17 @@ fun TrackerScreen(
                 "$doneCount of ${prayers.size} prayers done today",
                 style = MaterialTheme.typography.bodyLarge
             )
-            // HW12 Part A: the screen only reports the tap. The ViewModel clears the list.
+            // The screen only reports the tap; the ViewModel clears the list.
             OutlinedButton(onClick = onClear) { Text("Clear all") }
             Spacer(Modifier.height(16.dp))
         }
         items(prayers, key = { it.name }) { prayer ->
             val done = prayer.name in donePrayers
             Row(
-                // M11: 48dp row, and one TalkBack node that says the name and the done state.
+                // 48dp row, and one TalkBack node that says the name and the done state.
                 modifier = Modifier
                     .heightIn(min = 48.dp)
+                    .clickable { onPrayerClick(prayer.name) } // Opens the Prayer Detail screen
                     .semantics(mergeDescendants = true) {
                         stateDescription = if (done) "Done" else "Not done"
                     },
@@ -61,6 +85,7 @@ fun TrackerScreen(
     }
 }
 
+/** Preview of [TrackerScreen] with two of five prayers marked done. */
 @Preview(showBackground = true)
 @Composable
 fun TrackerScreenPreview() {
