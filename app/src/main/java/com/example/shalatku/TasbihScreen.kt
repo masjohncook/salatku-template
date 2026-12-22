@@ -1,5 +1,14 @@
 package com.example.shalatku
 
+/**
+ * @author      masjohncook
+ * @version     1.0.0
+ * @copyright   (C) Copyright 2026
+ * @license     None
+ * @maintainer  masjohncook
+ * @status      Development
+ */
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,10 +28,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shalatku.ui.theme.ShalatkuTheme
 
-// HW12 Part B: the three targets the user can choose from.
+/** The three round-size targets the user can choose from (33, 99, or 100 counts). */
 private val roundSizeOptions = listOf(33, 99, 100)
 
-// Stateless: shows values and reports taps. The ViewModel owns the count and the round rule.
+/**
+ * Stateless tasbih counter screen: shows the current count and round progress, and
+ * reports taps up via callbacks. The ViewModel owns the count and the round rule.
+ *
+ * @param count current tally within the active round.
+ * @param rounds number of completed rounds.
+ * @param roundSize the currently selected round target (33, 99, or 100).
+ * @param onIncrement invoked when the "+1" button is tapped.
+ * @param onReset invoked when the "Reset" button is tapped.
+ * @param onSelectRoundSize invoked with the chosen size when a chip is tapped.
+ */
 @Composable
 fun TasbihScreen(
     count: Int,
@@ -60,6 +79,7 @@ fun TasbihScreen(
     }
 }
 
+/** Preview of [TasbihScreen] mid-count with the 33 round size selected. */
 @Preview(showBackground = true)
 @Composable
 fun TasbihScreenPreview() {
